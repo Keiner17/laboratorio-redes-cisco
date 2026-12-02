@@ -25,3 +25,10 @@ Comparé dos montajes independientes con las mismas subredes. En el primero, un 
 | 30 | 172.16.96.0/19 | 172.16.96.100 | G0/0.30 |
 
 En el bloque del 3560, PC5 alcanzó a PC4 y a PC1. En el bloque del 2901 aparece un envío exitoso de PC0(1) a PC3(1), dos equipos del mismo grupo. El intento de PC0 a PC3(1) figura como fallido: los equipos pertenecen a montajes separados físicamente.
+
+
+## Archivos de práctica
+
+Descarga el paquete y abre el archivo `.pkt` de cada carpeta en Cisco Packet Tracer.
+
+[laboratorio-redes.zip](https://github.com/user-attachments/files/35755529/laboratorio-redes.zip)

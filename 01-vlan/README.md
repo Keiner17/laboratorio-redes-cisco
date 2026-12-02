@@ -2,7 +2,7 @@
 
 [Volver al portafolio](../README.md) · [Descargar el paquete original](https://github.com/user-attachments/files/35755529/laboratorio-redes.zip)
 
-Archivo de origen: **Simulación 3.pkt**. En el ZIP, este montaje está en `01-intervlan/simulacion-3.pkt`.
+Archivo de origen: **Simulación 3.pkt**. En el ZIP, este montaje está en `03-intervlan/simulacion-3.pkt`.
 
 ## Objetivo y topología
 
@@ -24,6 +24,6 @@ En Switch2, PC6 se conecta a **Fa0/1** en la VLAN 50, PC7 a **Fa0/2** en la VLAN
 
 ## Conectividad
 
-La documentación previa reportó pruebas ICMP exitosas desde PC1 (`21.0.0.1`) hasta PC7 (`172.27.64.2`), PC6 (`172.27.0.2`) y PC8 (`172.27.32.2`). La configuración guardada confirma que esos pares pertenecen a bloques distintos. Está pendiente repetir una prueba, por ejemplo de PC1 a PC7, y capturar el resultado en Packet Tracer.
+La documentación previa reportó pruebas ICMP exitosas desde PC1 (`21.0.0.1`) hasta PC7 (`172.27.64.2`), PC6 (`172.27.0.2`) y PC8 (`172.27.32.2`). La configuración guardada confirma que esos pares pertenecen a bloques distintos. La documentación previa también reportó respuestas entre PC1 y PC3 en ambos sentidos, y de PC7 a PC6. Está pendiente repetir una prueba, por ejemplo de PC1 a PC7, y capturar el resultado en Packet Tracer.
 
-[Evidencias de la práctica](evidencias/)
+[Evidencias de la práctica](evidencias/README.md)

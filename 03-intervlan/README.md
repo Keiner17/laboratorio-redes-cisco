@@ -16,7 +16,7 @@ Comparar dos diseños independientes que comunican las mismas tres VLAN. A la iz
 
 ## Conectividad
 
-La documentación previa reportó éxito de PC5 a PC4 en el 3560. Según los puertos de acceso guardados, ese par cruza de VLAN 30 a VLAN 20. En el diseño del 2901 se reportó éxito de PC0(1) a PC3(1). Ambos puertos están en la VLAN 10. También se reportó un fallo de PC0 a PC3(1). El cableado guardado confirma que los equipos pertenecen a montajes físicamente separados.
+La documentación previa reportó éxito de PC5 a PC4 y de PC5 a PC1 en el 3560. Según los puertos de acceso guardados, ese par cruza de VLAN 30 a VLAN 20. En el diseño del 2901 se reportó éxito de PC0(1) a PC3(1). Ambos puertos están en la VLAN 10. También se reportó un fallo de PC0 a PC3(1). El cableado guardado confirma que los equipos pertenecen a montajes físicamente separados.
 
 Estas son las pruebas inter-VLAN pendientes de ejecución y captura. Los extremos se identificaron con el direccionamiento y los puertos de acceso guardados.
 
@@ -25,4 +25,4 @@ Estas son las pruebas inter-VLAN pendientes de ejecución y captura. Los extremo
 | 3560 | PC5, `172.16.96.1`, VLAN 30, **Fa0/7** | PC4, `172.16.64.2`, VLAN 20, **Fa0/6** |
 | 2960 y 2901 | PC0(1), `172.16.32.1`, VLAN 10, **Fa0/1** del 2960 | PC1(1), `172.16.64.1`, VLAN 20, **Fa0/2** del 2960 |
 
-[Evidencias de la práctica](evidencias/)
+[Evidencias de la práctica](evidencias/README.md)

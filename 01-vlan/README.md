@@ -20,7 +20,7 @@ Comunicar equipos de siete VLAN repartidas en dos bloques de acceso. Router1, Ro
 
 ## Configuración guardada
 
-En Switch2, PC6 se conecta a **Fa0/1** en la VLAN 50, PC7 a **Fa0/2** en la VLAN 70 y PC8 a **Fa0/3** en la VLAN 60. **Fa0/4** es un troncal hacia el switch multicapa. Los tres routers y el switch multicapa tienen RIPv2 configurado sin resumen automático. En Router1, las rutas operativas hacia las subredes del bloque derecho quedan por verificar con `show ip route`.
+En Switch2, PC6 se conecta a **Fa0/1** en la VLAN 50, PC7 a **Fa0/2** en la VLAN 70 y PC8 a **Fa0/3** en la VLAN 60. Los puertos **Fa0/23** y **Fa0/24** forman el enlace agregado hacia el switch multicapa. Los tres routers y el switch multicapa tienen RIPv2 configurado sin resumen automático. En Router1, las rutas operativas hacia las subredes del bloque derecho quedan por verificar con `show ip route`.
 
 
 ### Enlaces de capa 3
@@ -35,8 +35,8 @@ En Switch2, PC6 se conecta a **Fa0/1** en la VLAN 50, PC7 a **Fa0/2** en la VLAN
 
 ### Switching y direccionamiento
 
-- Router1 recibe las VLAN 10, 20 y 30 por **Gi0/0**, conectada al troncal **Fa0/4** de Switch0. Switch0 y Switch1 se unen mediante dos enlaces GigabitEthernet asociados a Port-channel1.
-- Multilayer Switch0 usa **Vlan40**, **Vlan50**, **Vlan60** y **Vlan70** como puertas de enlace, todas con /19. Sus puertos **Fa0/1** y **Fa0/2** se enlazan con **Fa0/23** y **Fa0/24** de Switch2.
+- Router1 recibe las VLAN 10, 20 y 30 por **Gi0/0**, conectada al troncal **Fa0/4** de Switch0. Switch0 y Switch1 se unen mediante un Port-channel1 troncal con PAgP, en modo desirable en Switch0 y auto en Switch1.
+- Multilayer Switch0 usa **Vlan40**, **Vlan50**, **Vlan60** y **Vlan70** como puertas de enlace, todas con /19. Sus puertos **Fa0/1** y **Fa0/2** se enlazan con **Fa0/23** y **Fa0/24** de Switch2 mediante LACP activo/pasivo.
 - En la VLAN 30, la subinterfaz de Router1 tiene máscara /15 y PC0 tiene /11. Ambas incluyen las direcciones de PC0 y su puerta de enlace. La configuración guardada muestra la diferencia de máscaras.
 
 ## Conectividad
@@ -45,4 +45,4 @@ La documentación previa reportó pruebas ICMP exitosas desde PC1 (`21.0.0.1`) h
 
 ## Capturas de Cisco Packet Tracer
 
-Pendientes de captura en el simulador. La vista general debe mostrar los dos bloques y el servidor. En Switch2, `show vlan brief` permite identificar los puertos de las VLAN 50, 60 y 70. En Router1, `show ip route` muestra las rutas aprendidas hacia el bloque derecho. La prueba de PC1 a PC7 corresponde a un recorrido entre bloques.
+Pendientes de captura en el simulador. La vista general debe mostrar los dos bloques y el servidor. En Switch2, `show vlan brief` permite identificar los puertos de las VLAN 50, 60 y 70. En Router1, `show ip route` permite comprobar si se instalaron las rutas hacia el bloque derecho. La prueba de PC1 a PC7 corresponde a un recorrido entre bloques.

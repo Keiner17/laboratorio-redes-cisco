@@ -19,7 +19,7 @@ Router0 y Router1 se conectan por `150.10.10.0/30` mediante **Gi0/0** en ambos e
 | Técnicos | 30 | PC0 | `10.120.30.10` |
 | Visitantes | 40 | PC1 | `10.120.40.10` |
 
-La documentación previa reportó ICMP exitoso desde PC3 hasta PC2 en la sede principal, y hasta PC5 (`192.168.1.194`) y PC6 (`192.168.1.10`) en la sede remota. Las tres sondas están guardadas en el escenario del archivo. Está pendiente repetir la prueba entre sedes y capturar su resultado.
+La documentación previa reportó ICMP exitoso desde PC3 hasta PC2 en la sede principal, y hasta PC5 (`192.168.1.194`) y PC6 (`192.168.1.10`) en la sede remota. Las tres sondas están guardadas en el escenario del archivo. La documentación previa también reportó éxito de PC1 a PC0 en la sede principal y de PC4 a PC5 en la remota. Está pendiente repetir la prueba entre sedes y capturar su resultado.
 
 ## Barranquilla y Ponedera
 
@@ -30,4 +30,4 @@ La documentación previa reportó ICMP exitoso desde PC3 hasta PC2 en la sede pr
 
 Router0(1) tiene una ruta estática a la LAN de Ponedera por `21.0.0.2`. Router1(1) tiene la ruta de retorno a Barranquilla por `21.0.0.1`. El archivo guarda una sonda de PC0(1) (`192.168.21.10`) a PC1(1) (`172.21.0.10`). La prueba de Laptop1 (`192.168.21.11`) a Server0 (`172.21.0.11`) está pendiente de ejecución y captura.
 
-[Evidencias de la práctica](evidencias/)
+[Evidencias de la práctica](evidencias/README.md)

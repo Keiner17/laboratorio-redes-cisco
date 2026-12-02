@@ -1,6 +1,6 @@
 # Enrutamiento inter-VLAN
 
-[Volver al portafolio](../README.md) · [Descargar el paquete original](https://github.com/user-attachments/files/35755529/laboratorio-redes.zip)
+[Volver al portafolio](../README.md) · [Descargar Simulación 2.pkt](Simulaci%C3%B3n%202.pkt) · [Descargar el paquete original](https://github.com/user-attachments/files/35755529/laboratorio-redes.zip)
 
 Archivo de origen: **Simulación 2.pkt**. En el ZIP, este montaje está en `02-sedes/simulacion-2.pkt`.
 
@@ -27,15 +27,33 @@ En el diseño del 3560, el tráfico entre VLAN pasa por las interfaces VLAN del 
 
 ## Conectividad
 
-La documentación previa reportó éxito de PC5 a PC4 y de PC5 a PC1 en el 3560. Según los puertos de acceso guardados, ambos pares cruzan de VLAN 30 a VLAN 20. En el diseño del 2901 se reportó éxito de PC0(1) a PC3(1). Ambos puertos están en la VLAN 10. También se reportó un fallo de PC0 a PC3(1). El cableado guardado confirma que los equipos pertenecen a montajes físicamente separados.
+Las dos pruebas nuevas usaron PDU ICMP dentro de su respectivo diseño. La asignación guardada de puertos y direcciones confirma que los extremos de cada prueba pertenecen a VLAN distintas.
 
-Estas son las pruebas inter-VLAN pendientes de ejecución y captura. Los extremos se identificaron con el direccionamiento y los puertos de acceso guardados.
+| Diseño | Origen | Destino | Resultado |
+| --- | --- | --- | --- |
+| 3560 | PC5 · 172.16.96.1 · VLAN 30 · Fa0/7 | PC4 · 172.16.64.2 · VLAN 20 · Fa0/6 | Successful |
+| 2960 y 2901 | PC0(1) · 172.16.32.1 · VLAN 10 · Fa0/1 del 2960 | PC1(1) · 172.16.64.1 · VLAN 20 · Fa0/2 del 2960 | Successful |
 
-| Diseño | Origen | Destino |
-| --- | --- | --- |
-| 3560 | PC5, `172.16.96.1`, VLAN 30, **Fa0/7** | PC4, `172.16.64.2`, VLAN 20, **Fa0/6** |
-| 2960 y 2901 | PC0(1), `172.16.32.1`, VLAN 10, **Fa0/1** del 2960 | PC1(1), `172.16.64.1`, VLAN 20, **Fa0/2** del 2960 |
+La lista también trae sondas anteriores, entre ellas una de PC0 a PC3(1). Los dos diseños carecen de un enlace físico entre sí y reutilizan las mismas direcciones. Para verificar el enrutamiento de cada diseño se usaron las dos sondas nuevas de la tabla.
 
 ## Capturas de Cisco Packet Tracer
 
-Pendientes de captura en el simulador. La topología debe mostrar los dos diseños. `show ip interface brief` permite identificar las interfaces VLAN del 3560 y las subinterfaces del 2901. `show interfaces trunk` en el 2960 permite revisar el estado de Gi0/1. Las pruebas indicadas arriba comprueban la comunicación entre VLAN diferentes dentro de cada diseño.
+![Dos diseños inter-VLAN independientes en Packet Tracer](03-topologia.jpg)
+
+*Simulación 2.pkt. El 3560 está a la izquierda. El 2960 y el 2901 están a la derecha.*
+
+![Interfaces VLAN del 3560 activas en Packet Tracer](03-3560-interfaces-vlan.jpg)
+
+*Multilayer Switch0. La salida de show ip interface brief muestra Vlan10, Vlan20 y Vlan30 en estado up/up con sus tres puertas de enlace.*
+
+![Subinterfaces activas de Router0](03-2901-subinterfaces.jpg)
+
+*Router0 (2901). Gi0/0.10, Gi0/0.20 y Gi0/0.30 aparecen up/up con las direcciones de puerta de enlace.*
+
+![Salida de show interfaces trunk en Switch0](03-2960-troncal.jpg)
+
+*Switch0 (2960). Gi0/1 aparece en trunking con 802.1Q, VLAN nativa 1 y VLAN 10, 20 y 30 activas y en forwarding.*
+
+![PDU inter-VLAN exitoso en cada diseño](03-icmp-entre-vlan.jpg)
+
+*Los PDU 6 y 7 registran Successful para PC5 → PC4 en el 3560 y PC0(1) → PC1(1) en el diseño del 2901.*

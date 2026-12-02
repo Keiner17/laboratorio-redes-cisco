@@ -19,6 +19,15 @@ Router0 y Router1 se conectan por `150.10.10.0/30` mediante **Gi0/0** en ambos e
 | Técnicos | 30 | PC0 | `10.120.30.10` |
 | Visitantes | 40 | PC1 | `10.120.40.10` |
 
+
+| VLAN remota | Equipo | Dirección | Puerta de enlace | Puerto de Switch2 |
+| --- | --- | --- | --- | --- |
+| 50 | PC6 | 192.168.1.10/25 | 192.168.1.1 | Fa0/3 |
+| 60 | PC4 | 192.168.1.130/26 | 192.168.1.129 | Fa0/1 |
+| 70 | PC5 | 192.168.1.194/27 | 192.168.1.193 | Fa0/2 |
+
+En la sede principal, Switch4 y Switch5 se conectan mediante Fa0/3 y Fa0/4, agrupados en Port-channel1. El troncal Gi0/1 de Switch5 hacia Router0 tiene configuradas las VLAN 10, 20, 30, 40 y 99. En la sede remota, Gi0/1 de Switch2 es el troncal hacia Router1.
+
 La documentación previa reportó ICMP exitoso desde PC3 hasta PC2 en la sede principal, y hasta PC5 (`192.168.1.194`) y PC6 (`192.168.1.10`) en la sede remota. Las tres sondas están guardadas en el escenario del archivo. La documentación previa también reportó éxito de PC1 a PC0 en la sede principal y de PC4 a PC5 en la remota. Está pendiente repetir la prueba entre sedes y capturar su resultado.
 
 ## Barranquilla y Ponedera
@@ -30,4 +39,6 @@ La documentación previa reportó ICMP exitoso desde PC3 hasta PC2 en la sede pr
 
 Router0(1) tiene una ruta estática a la LAN de Ponedera por `21.0.0.2`. Router1(1) tiene la ruta de retorno a Barranquilla por `21.0.0.1`. El archivo guarda una sonda de PC0(1) (`192.168.21.10`) a PC1(1) (`172.21.0.10`). La prueba de Laptop1 (`192.168.21.11`) a Server0 (`172.21.0.11`) está pendiente de ejecución y captura.
 
-[Evidencias de la práctica](evidencias/README.md)
+## Capturas de Cisco Packet Tracer
+
+Pendientes de captura en el simulador. En el montaje superior, la vista y el ping de PC3 a PC5 deben mostrar el alcance entre sedes. En el inferior, `show ip interface brief` en Router0(1) y Router1(1) permite identificar los extremos de la WAN. La prueba de Laptop1 a Server0 corresponde al recorrido de Barranquilla a Ponedera.

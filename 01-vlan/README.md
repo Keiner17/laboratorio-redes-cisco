@@ -1,4 +1,4 @@
-# Simulación 1. Comunicación entre siete VLAN
+# Simulación 1.
 
 [Descargar simulacion-1.pkt](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/main/01-vlan/simulacion-1.pkt) · [Volver al portafolio](../README.md)
 
@@ -46,8 +46,8 @@ Los tres routers y el switch multicapa tienen RIPv2 configurado sin resumen auto
 
 ## Prueba de conectividad
 
-El PDU ICMP de PC1 (`21.0.0.1`, VLAN 10) a PC7 (`172.27.64.2`, VLAN 70) marcó **Successful** al repetir el envío después de la resolución ARP. La dirección de PC7 se verificó en la configuración del equipo. El rótulo del dibujo muestra `172.27.64.1`.
+El PC1 (`21.0.0.1`, VLAN 10) a PC7 (`172.27.64.2`, VLAN 70) marcó **Successful** al repetir el envío después de la resolución ARP. La dirección de PC7 se verificó en la configuración del equipo. El rótulo del dibujo muestra `172.27.64.1`.
 
-![PDU ICMP Successful de PC1 a PC7 en Cisco Packet Tracer](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/f15b217dc53ac1685760118097581cd4fd90c9f1/01-conectividad.png)
+![Successful de PC1 a PC7 en Cisco Packet Tracer](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/f15b217dc53ac1685760118097581cd4fd90c9f1/01-conectividad.png)
 
-*Lista de PDU. La fila PC1 → PC7 confirma comunicación entre los dos bloques de acceso.*
+*PC1 → PC7 confirma comunicación entre los dos bloques de acceso.*

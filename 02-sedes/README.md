@@ -1,70 +1,64 @@
-# Conectividad entre sedes
+# Simulación 2. Conectividad entre sedes
 
-[Volver al portafolio](../README.md) · [Descargar Simulación 1.pkt](Simulaci%C3%B3n%201.pkt) · [Descargar el paquete original](https://github.com/user-attachments/files/35755529/laboratorio-redes.zip)
+[Descargar simulacion-2.pkt](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/main/02-sedes/simulacion-2.pkt) · [Volver al portafolio](../README.md)
 
-Archivo de origen: **Simulación 1.pkt**. En el ZIP, este montaje está en `01-vlan/simulacion-1.pkt`.
-
-## Objetivo y topología
-
-Revisar el enrutamiento entre LAN a través de dos WAN independientes. La parte superior comunica la sede principal con la remota. La parte inferior conecta Barranquilla con Ponedera.
+El archivo contiene dos montajes independientes. En la parte superior se conecta la sede principal con la remota. En la parte inferior, una segunda WAN comunica Barranquilla con Ponedera.
 
 ## Sede principal y sede remota
 
-Router0 y Router1 se conectan por `150.10.10.0/30` mediante **Gi0/0** en ambos equipos. Router0 apunta `192.168.1.0/24` hacia `150.10.10.2`. Router1 apunta `10.120.0.0/16` hacia `150.10.10.1`. Ambos tienen subinterfaces 802.1Q para sus VLAN locales.
+![Montaje superior de la sede principal y la sede remota en Cisco Packet Tracer](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/f15b217dc53ac1685760118097581cd4fd90c9f1/02-topologia-sedes.png)
 
-| Área en la sede principal | VLAN | Equipo | Dirección guardada |
-| --- | --- | --- | --- |
-| Administrativa | 10 | PC3 | `10.120.10.10` |
-| Financiera | 20 | PC2 | `10.120.20.10` |
-| Técnicos | 30 | PC0 | `10.120.30.10` |
-| Visitantes | 40 | PC1 | `10.120.40.10` |
+*Vista lógica del montaje superior. Router0 y Router1 enlazan las dos sedes por Gi0/0.*
 
+Los routers comparten la red `150.10.10.0/30`. Router0 tiene una ruta a `192.168.1.0/24` a través de `150.10.10.2`. Router1 tiene la ruta a `10.120.0.0/16` a través de `150.10.10.1`. Los dos usan subinterfaces 802.1Q para sus VLAN.
 
-| VLAN remota | Equipo | Dirección | Puerta de enlace | Puerto de Switch2 |
+| Sede | Área | VLAN | Equipo | Dirección |
 | --- | --- | --- | --- | --- |
-| 50 | PC6 | 192.168.1.10/25 | 192.168.1.1 | Fa0/3 |
-| 60 | PC4 | 192.168.1.130/26 | 192.168.1.129 | Fa0/1 |
-| 70 | PC5 | 192.168.1.194/27 | 192.168.1.193 | Fa0/2 |
+| Principal | Administrativa | 10 | PC3 | `10.120.10.10` |
+| Principal | Financiera | 20 | PC2 | `10.120.20.10` |
+| Principal | Técnicos | 30 | PC0 | `10.120.30.10` |
+| Principal | Visitantes | 40 | PC1 | `10.120.40.10` |
+| Remota | Administrativa | 50 | PC6 | `192.168.1.10/25` |
+| Remota | Técnicos | 60 | PC4 | `192.168.1.130/26` |
+| Remota | Visitantes | 70 | PC5 | `192.168.1.194/27` |
 
-En la sede principal, Switch4 y Switch5 se conectan mediante Fa0/3 y Fa0/4, agrupados en Port-channel1. El troncal Gi0/1 de Switch5 hacia Router0 tiene configuradas las VLAN 10, 20, 30, 40 y 99. En la sede remota, Gi0/1 de Switch2 es el troncal hacia Router1.
+Switch4 y Switch5 forman Port-channel1 con Fa0/3 y Fa0/4. El enlace Gi0/1 de Switch5 a Router0 transporta las VLAN 10, 20, 30, 40 y 99. En la sede remota, Gi0/1 de Switch2 es el troncal a Router1.
 
-La documentación previa reportó ICMP exitoso desde PC3 hasta PC2 en la sede principal, y hasta PC5 (`192.168.1.194`) y PC6 (`192.168.1.10`) en la sede remota. Las tres sondas están guardadas en el escenario del archivo. La documentación previa también reportó éxito de PC1 a PC0 en la sede principal y de PC4 a PC5 en la remota. Dos nuevos PDU ICMP de PC3 a PC5 marcaron `Failed`.
+| VLAN remota | Puerta de enlace | Puerto de acceso en Switch2 |
+| --- | --- | --- |
+| 50 | `192.168.1.1` | Fa0/3 |
+| 60 | `192.168.1.129` | Fa0/1 |
+| 70 | `192.168.1.193` | Fa0/2 |
+
+El PDU ICMP de PC3 (`10.120.10.10`) a PC5 (`192.168.1.194`) marcó **Successful** al repetir el envío después de la resolución ARP.
+
+![PDU ICMP Successful de PC3 a PC5](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/f15b217dc53ac1685760118097581cd4fd90c9f1/02-icmp-sedes.png)
+
+*Lista de PDU. La fila PC3 → PC5 comprueba el alcance entre la sede principal y la remota.*
 
 ## Barranquilla y Ponedera
 
-| Sede | LAN | Router e interfaz WAN | Dirección WAN |
-| --- | --- | --- | --- |
-| Barranquilla | `192.168.21.0/24` | Router0(1), **Gi0/1** | `21.0.0.1/30` |
-| Ponedera | `172.21.0.0/16` | Router1(1), **Gi0/2** | `21.0.0.2/30` |
+![Montaje inferior con Barranquilla, Ponedera y la WAN en Cisco Packet Tracer](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/f15b217dc53ac1685760118097581cd4fd90c9f1/02-topologia-wan.png)
 
-Router0(1) tiene una ruta estática a la LAN de Ponedera por `21.0.0.2`. Router1(1) tiene la ruta de retorno a Barranquilla por `21.0.0.1`. El archivo guarda una sonda de PC0(1) (`192.168.21.10`) a PC1(1) (`172.21.0.10`). El nuevo PDU ICMP de Laptop1 (`192.168.21.11`) a Server0 (`172.21.0.11`) marcó `Failed`. Los dos puertos WAN estaban habilitados y tenían las direcciones de la tabla. La causa de los fallos queda sin confirmar.
+*Vista lógica del montaje inferior. Laptop1 está en Barranquilla y Server0 está en Ponedera. La WAN usa la red 21.0.0.0/30.*
 
-## Capturas de Cisco Packet Tracer
+| Sede | LAN | Interfaz WAN | Dirección WAN | Siguiente salto hacia la otra LAN |
+| --- | --- | --- | --- | --- |
+| Barranquilla | `192.168.21.0/24` | Router0(1) Gi0/1 | `21.0.0.1/30` | `21.0.0.2` |
+| Ponedera | `172.21.0.0/16` | Router1(1) Gi0/2 | `21.0.0.2/30` | `21.0.0.1` |
 
-### Sede principal y sede remota
+Cada router tiene una ruta estática a la LAN del otro sitio. Las interfaces de la WAN se comprobaron en la pestaña **Config** de cada router.
 
-![Montaje superior con sede principal y sede remota](02-topologia-sede-principal-remota.jpg)
+![Interfaz Gi0/1 de Router0(1) con 21.0.0.1 y máscara 255.255.255.252](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/f15b217dc53ac1685760118097581cd4fd90c9f1/02-wan-barranquilla.png)
 
-*Simulación 1.pkt. Los dos routers 2911 separan las LAN de las sedes y se enlazan por Gi0/0.*
+*Router0(1), Barranquilla. Gi0/1 está habilitada y tiene 21.0.0.1/30.*
 
-![Dos intentos ICMP fallidos entre PC3 y PC5](02-icmp-sede-principal-remota.jpg)
+![Interfaz Gi0/2 de Router1(1) con 21.0.0.2 y máscara 255.255.255.252](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/f15b217dc53ac1685760118097581cd4fd90c9f1/02-wan-ponedera.png)
 
-*Los PDU 6 y 7 del Scenario 0 registran Failed de PC3, en la sede principal, a PC5, en la sede remota.*
+*Router1(1), Ponedera. Gi0/2 está habilitada y tiene 21.0.0.2/30. El valor se tomó de la interfaz, cuyo rótulo en la topología muestra otra dirección.*
 
-### Barranquilla y Ponedera
+Desde Laptop1 (`192.168.21.11`) se ejecutó `ping 172.21.0.11` al servidor de Ponedera. Respondieron las cuatro solicitudes ICMP, con **0 % de pérdida**.
 
-![Montaje inferior con Barranquilla y Ponedera](02-topologia-barranquilla-ponedera.jpg)
+![Consola de Laptop1 con cuatro respuestas de Server0 y cero por ciento de pérdida](https://raw.githubusercontent.com/Keiner17/laboratorio-redes-cisco/f15b217dc53ac1685760118097581cd4fd90c9f1/02-ping-wan.png)
 
-*Simulación 1.pkt. Laptop1 está en Barranquilla y Server0 está en Ponedera. Las dos LAN se conectan por la WAN 21.0.0.0/30.*
-
-![Interfaz WAN de Router0(1)](02-wan-router-barranquilla.jpg)
-
-*Router0(1), Barranquilla. Gi0/1 tiene 21.0.0.1 y máscara 255.255.255.252.*
-
-![Interfaz WAN de Router1(1)](02-wan-router-ponedera.jpg)
-
-*Router1(1), Ponedera. Gi0/2 tiene 21.0.0.2 y máscara 255.255.255.252. Este valor proviene de la interfaz, que difiere del rótulo colocado junto al router en el dibujo.*
-
-![PDU ICMP fallido de Laptop1 a Server0](02-icmp-barranquilla-ponedera.jpg)
-
-*El PDU 8 de Scenario 0 registra Failed para Laptop1 → Server0, dentro del montaje inferior.*
+*Laptop1, Barranquilla. La consola confirma cuatro respuestas de Server0 a través de la WAN.*
